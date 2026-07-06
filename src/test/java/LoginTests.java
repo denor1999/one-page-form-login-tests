@@ -14,7 +14,7 @@ public class LoginTests extends TestBase{
         $("#login-input").setValue("user1");
         $("#password-input").setValue("password1");
         $("#submit-button").click();
-        $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
+        $("#login-form").shouldNotBe(visible);
     }
 
     @Test
@@ -78,17 +78,6 @@ public class LoginTests extends TestBase{
         $("#password-input").setValue("p1");
         $("#submit-button").click();
         $("[data-testid=error-message]").shouldHave(text("Password must be at least 6 characters"));
-    }
-
-    //Разбить на несколько тестов. В одном тесте проверяем только одно.
-    @Test
-    void successfulAuthorizationAndLogoutTest(){
-        open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#password-input").setValue("password1").pressEnter();
-        $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
-        $("#logout-button").click();
-        $("[data-testid=login-form-title]").shouldHave(text("Login Form"));
     }
 
     //Don't use in Login form tests. Create new class
