@@ -38,7 +38,7 @@ public class LoginTests extends TestBase{
 
     //Wrong name test
     @Test
-    void nullLoginFieldTest(){
+    void emptyLoginTest(){
         open("/login.html");
         $("#password-input").setValue("password1");
         $("#submit-button").pressEnter();
@@ -52,6 +52,32 @@ public class LoginTests extends TestBase{
         $("#login-input").setValue("user1");
         $("#submit-button").pressEnter();
         $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
+    }
+
+    @Test
+    void emptyLoginAndPasswordTest(){
+        open("/login.html");
+        $("#submit-button").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Login and password are required (minimum 3 and 6 characters)"));
+    }
+
+    @Test
+    void shortLoginTest(){
+        open("/login.html");
+        $("#login-input").setValue("u1");
+        $("#password-input").setValue("password1");
+        $("#submit-button").click();
+        $("[data-testid=error-message]").shouldHave(text("Login must be at least 3 characters"));
+    }
+
+    @Test
+    void shortPasswordTest(){
+        open("/login.html");
+        $("#login-input").setValue("user1");
+        $("#password-input").setValue("p1");
+        $("#submit-button").click();
+        $("[data-testid=error-message]").shouldHave(text("Password must be at least 6 characters"));
     }
 
     //Разбить на несколько тестов. В одном тесте проверяем только одно.
