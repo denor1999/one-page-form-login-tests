@@ -11,53 +11,54 @@ public class LoginTests extends TestBase{
     @Test
     void loginTest(){
         open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#password-input").setValue("password1");
-        $("#submit-button").click();
-        $("#login-form").shouldNotBe(visible);
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=login-form]").shouldNotBe(visible);
     }
 
     @Test
     @Disabled("Login by press Enter is not implemented yet")
     void successfulAuthorizationWithPressEnterTest(){
         open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#password-input").setValue("password1");
-        $("#submit-button").pressEnter();
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").pressEnter();
         $("[data-testid=welcome-message]").shouldHave(text("Welcome, user1"));
     }
 
     @Test
     void wrongPasswordAuthorizationTest(){
         open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#password-input").setValue("wrong password");
-        $("#submit-button").pressEnter();
-        $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("wrong password");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Wrong login or password"));
     }
 
-    //Wrong name test
     @Test
     void emptyLoginTest(){
         open("/login.html");
-        $("#password-input").setValue("password1");
-        $("#submit-button").pressEnter();
-        $("[data-testid=error-message]").shouldHave(text("Login is required (minimum 3 characters)"));
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Login is required (minimum 3 characters)"));
     }
 
     @Test
     void emptyPasswordTest(){
-        //Придерживаться одного стиля
         open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#submit-button").pressEnter();
-        $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Password is required (minimum 6 characters)"));
     }
 
     @Test
     void emptyLoginAndPasswordTest(){
         open("/login.html");
-        $("#submit-button").click();
+        $("[data-testid=submit-button]").click();
         $("[data-testid=error-message]").shouldHave(
                 text("Login and password are required (minimum 3 and 6 characters)"));
     }
@@ -65,33 +66,21 @@ public class LoginTests extends TestBase{
     @Test
     void shortLoginTest(){
         open("/login.html");
-        $("#login-input").setValue("u1");
-        $("#password-input").setValue("password1");
-        $("#submit-button").click();
-        $("[data-testid=error-message]").shouldHave(text("Login must be at least 3 characters"));
+        $("[data-testid=login-input]").setValue("u1");
+        $("[data-testid=password-input]").setValue("password1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Login must be at least 3 characters"));
     }
 
     @Test
     void shortPasswordTest(){
         open("/login.html");
-        $("#login-input").setValue("user1");
-        $("#password-input").setValue("p1");
-        $("#submit-button").click();
-        $("[data-testid=error-message]").shouldHave(text("Password must be at least 6 characters"));
+        $("[data-testid=login-input]").setValue("user1");
+        $("[data-testid=password-input]").setValue("p1");
+        $("[data-testid=submit-button]").click();
+        $("[data-testid=error-message]").shouldHave(
+                text("Password must be at least 6 characters"));
     }
 
-    //Don't use in Login form tests. Create new class
-    @Test
-    void headerClickButtonsTest(){
-        open("/login.html");
-        $("[data-testid=forms-link]").click();
-        $("[class=demo-section-title]").shouldHave(text("Demo pages"));
-    }
-
-    @Test
-    void footerIsVisibleOnTextBoxFormTest(){
-        open("/login.html");
-        $("[data-testid=clubs-link]").click();
-        $("[class=site-footer").shouldBe(visible);
-    }
 }

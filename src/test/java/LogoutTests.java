@@ -30,5 +30,4 @@ public class LogoutTests extends TestBase{
         $("#success-panel").shouldNotBe(visible);
     }
 
-
 }
